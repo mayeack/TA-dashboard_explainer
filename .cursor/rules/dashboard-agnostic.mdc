@@ -1,0 +1,82 @@
+---
+description: This TA must work for ANY Splunk dashboard. Never overfit code, prompts, KV schemas, or recipes to a single dashboard (e.g. AI Governance Overview is just an example).
+alwaysApply: true
+---
+
+# Dashboard-agnostic by design
+
+This app is `TA-dashboard_explainer`. Its job is to explain **any** Splunk
+dashboard — Dashboard Studio v2 or Simple XML — given only the `app` and
+`dashboard` URL parameters. The AI Governance Overview dashboard
+(`TA-gen_ai_cim/ai_governance_overview`) is **only an example consumer**.
+Treat it the same as any other third-party dashboard.
+
+## Hard requirements
+
+1. **No app/view IDs in code paths**
+   - `appserver/static/explain.js`, `configuration.js`, custom visualizations,
+     and any new JS/Python must read `app` and `dashboard` from URL params,
+     KV records, or function arguments. Never hardcode `TA-gen_ai_cim`,
+     `ai_governance_overview`, or any other specific app/view name.
+   - The only app names that may appear in this codebase as literals are
+     `TA-dashboard_explainer` (this app itself) and the AI Toolkit
+     dependency (`Splunk_ML_Toolkit` / `splunk_ai_toolkit`) where genuinely
+     required.
+
+2. **Format-agnostic logic**
+   - Panel extraction, token resolution, saved-search resolution, and
+     prompt assembly must handle Studio v2 JSON **and** Simple XML uniformly.
+     Do not branch on the example dashboard's panel set or naming.
+
+3. **No example-specific tokens or fields**
+   - Token resolvers, KV schemas (`collections.conf`), and lookup
+     transforms (`transforms.conf`) must use generic field names
+     (`app`, `dashboard`, `panel_id`, `time_earliest`, `time_latest`,
+     `status`, `user`, etc.). Never add fields like `model_id`,
+     `safety_score`, or anything tied to a specific domain dashboard.
+
+4. **No example-specific SPL or saved searches**
+   - Saved searches in `default/savedsearches.conf` must be parameterized
+     by `$app$` / `$dashboard$` (or accept arbitrary SPL via the AI Toolkit).
+     Never embed indexes, sourcetypes, or eventtypes from the example
+     dashboard.
+
+5. **System prompt stays generic**
+   - `BUILTIN_DEFAULT_PROMPT` in `explain.js` and any prompts stored in
+     `dashboard_explainer_prompts` must instruct the LLM to summarize
+     "the dashboard" — never name a specific dashboard or domain.
+     Per-dashboard tone/scope must come from a row keyed by
+     `<app>__<dashboard>` in the prompt KV store.
+
+## Where the example dashboard *may* live
+
+Demo wiring for the AI Governance Overview dashboard belongs in:
+
+- `/opt/splunk/etc/apps/TA-gen_ai_cim/...` — the consumer app's own files
+- `ai_governance_overview.dashboard.json` at the repo root — a
+  copy/pasteable Studio v2 definition for documentation only
+- `QUICKSTART.md` / `README.md` — illustrative examples, clearly labeled
+  as "example consumer dashboard"
+
+These files are documentation/integration artifacts, not part of the
+explainer's runtime. Code under `appserver/`, `bin/`, `default/`, and
+`local/` of `TA-dashboard_explainer` must remain dashboard-agnostic.
+
+## Self-check before finishing a task
+
+Before declaring a change done, ask:
+
+- Would this same change work unchanged for a brand-new dashboard the
+  user wires up tomorrow (e.g. `myapp/network_health`)?
+- Did I add any literal app/view name to runtime code, conf, or prompts?
+- Did I add KV fields, tokens, or SPL that only make sense for one
+  dashboard?
+
+If any answer is "no" / "yes", refactor before finishing.
+
+## When the user asks about a specific dashboard
+
+Treat the request as: "make the generic explainer behavior correct, then
+demonstrate the result on this example dashboard." Fix the underlying
+generic code path first; touch the example dashboard's files only to
+illustrate the fix or update its embedded copy of shared snippets.

@@ -1,0 +1,8 @@
+local/
+local.meta
+metadata/local.meta
+*.pyc
+__pycache__/
+node_modules/
+src/dist/
+.DS_Store

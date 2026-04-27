@@ -1,0 +1,48 @@
+<form version="1.1" stylesheet="explain.css" script="explain.js" theme="dark">
+  <label>Explain Dashboard</label>
+  <description>AI-generated summary of a Splunk dashboard, with live panel data.</description>
+
+  <fieldset submitButton="false" autoRun="false">
+    <input type="time" token="explain_time" searchWhenChanged="false">
+      <label>Time range for panel data</label>
+      <default>
+        <earliest>-24h@h</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+  </fieldset>
+
+  <row>
+    <panel>
+      <html>
+        <div class="dashboard-explainer-launcher">
+          <h2 id="explainTitle">Explain Dashboard</h2>
+          <div class="dx-meta">
+            <span class="dx-meta-label">Source:</span>
+            <code id="explainSubtitle">(loading)</code>
+          </div>
+
+          <div class="dx-actions">
+            <button id="runExplainBtn" type="button" class="btn btn-primary" disabled="disabled">Run Explanation</button>
+            <span id="explainStatus" class="dx-status">Loading dashboard and prompt...</span>
+          </div>
+
+          <details class="dx-prompt-details">
+            <summary>System prompt that will be sent</summary>
+            <pre id="explainPromptPreview" class="dx-prompt-preview">(loading)</pre>
+          </details>
+
+          <h3>Explanation</h3>
+          <pre id="explainOutput" class="dx-output">Click "Run Explanation" to generate.</pre>
+
+          <p class="dx-footnote">
+            Powered by the
+            <a href="/app/Splunk_ML_Toolkit/connection_management" target="_blank" rel="noopener noreferrer">AI Toolkit</a>
+            default model. Edit the system prompt on the
+            <a href="/app/TA-dashboard_explainer/configuration">Configuration</a> page.
+          </p>
+        </div>
+      </html>
+    </panel>
+  </row>
+</form>

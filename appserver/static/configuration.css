@@ -1,0 +1,125 @@
+/*
+ * Styles for the Dashboard Explainer configuration page.
+ */
+
+.dashboard-explainer-config h2 { margin-top: 0; }
+.dashboard-explainer-config .lead { font-size: 14px; line-height: 1.6; max-width: 920px; }
+.dashboard-explainer-config .setup-checklist { margin: 8px 0 0 22px; }
+.dashboard-explainer-config .setup-checklist li { margin-bottom: 4px; }
+
+.dashboard-explainer-default-form textarea,
+.dashboard-explainer-overrides textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+    background: #1a1c20;
+    color: #e6e7e8;
+    border: 1px solid #2f3236;
+    border-radius: 4px;
+    padding: 10px 12px;
+    resize: vertical;
+}
+
+.dashboard-explainer-default-form textarea:focus,
+.dashboard-explainer-overrides textarea:focus,
+.dx-override-form input:focus {
+    outline: none;
+    border-color: #5a4ed9;
+    box-shadow: 0 0 0 2px rgba(90, 78, 217, 0.25);
+}
+
+.dx-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.dx-status {
+    font-size: 12px;
+    color: #9aa0a6;
+    margin-left: 8px;
+    font-style: italic;
+}
+
+.dx-status.success { color: #6ad07d; font-style: normal; }
+.dx-status.error { color: #ff8b94; font-style: normal; }
+
+.dx-override-form {
+    background: rgba(90, 78, 217, 0.05);
+    border: 1px solid #2f3236;
+    border-radius: 4px;
+    padding: 14px;
+    margin-bottom: 18px;
+}
+
+.dx-form-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto 1fr auto 1fr;
+    gap: 8px 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.dx-form-row label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #cfd2d6;
+    margin: 0;
+}
+
+.dx-form-row input {
+    background: #1a1c20;
+    color: #e6e7e8;
+    border: 1px solid #2f3236;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.dx-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.dx-table th, .dx-table td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid #2a2d31;
+    vertical-align: top;
+}
+
+.dx-table th {
+    font-weight: 600;
+    color: #cfd2d6;
+    background: rgba(255,255,255,0.02);
+}
+
+.dx-table tr:hover td { background: rgba(90, 78, 217, 0.05); }
+
+.dx-row-actions { display: flex; gap: 6px; }
+
+.dx-row-actions button {
+    background: transparent;
+    color: #cfd2d6;
+    border: 1px solid #3a3e44;
+    border-radius: 3px;
+    padding: 3px 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.dx-row-actions button.dx-delete {
+    color: #ff8b94;
+    border-color: #5a2932;
+}
+
+.btn.btn-primary {
+    background: linear-gradient(180deg, #6b5ce7 0%, #5a4ed9 100%);
+    color: #fff;
+    border: 1px solid #5a4ed9;
+}

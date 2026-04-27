@@ -1,0 +1,35 @@
+[]
+access = read : [ * ], write : [ admin, sc_admin, role_dashboard_explainer_admin ]
+export = system
+
+[collections/dashboard_explainer_prompts]
+access = read : [ * ], write : [ admin, sc_admin, role_dashboard_explainer_admin ]
+export = system
+
+[collections/dashboard_explainer_runs]
+access = read : [ * ], write : [ * ]
+export = system
+
+[transforms/dashboard_explainer_prompts_lookup]
+access = read : [ * ], write : [ admin, sc_admin, role_dashboard_explainer_admin ]
+export = system
+
+[transforms/dashboard_explainer_runs_lookup]
+access = read : [ * ], write : [ admin, sc_admin, role_dashboard_explainer_admin ]
+export = system
+
+[views/configuration]
+access = read : [ admin, sc_admin, role_dashboard_explainer_admin ], write : [ admin, sc_admin, role_dashboard_explainer_admin ]
+export = system
+
+[views/explain]
+access = read : [ * ], write : [ admin, sc_admin, role_dashboard_explainer_admin ]
+export = system
+
+[viewstates]
+access = read : [ * ], write : [ * ]
+export = system
+
+[savedsearches/dashboard_explainer_generate_summary]
+access = read : [ * ], write : [ admin, sc_admin, role_dashboard_explainer_admin ]
+export = system

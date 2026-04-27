@@ -1,0 +1,120 @@
+/*
+ * Styling for the Dashboard Explainer launcher view.
+ * Inherits Splunk dark-theme variables; provides layout for the launcher.
+ */
+
+.dashboard-explainer-launcher {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 8px 32px;
+    color: #e6e6e6;
+}
+
+.dashboard-explainer-launcher h2 {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.dashboard-explainer-launcher h3 {
+    margin: 24px 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.dashboard-explainer-launcher .dx-meta {
+    margin: 0 0 16px 0;
+    font-size: 13px;
+    color: #b0b0b0;
+}
+
+.dashboard-explainer-launcher .dx-meta-label {
+    margin-right: 6px;
+}
+
+.dashboard-explainer-launcher .dx-meta code {
+    font-family: SFMono-Regular, Menlo, Consolas, monospace;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: #e6e6e6;
+}
+
+.dashboard-explainer-launcher .dx-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0 16px 0;
+    flex-wrap: wrap;
+}
+
+.dashboard-explainer-launcher .dx-status {
+    font-size: 12px;
+    color: #b0b0b0;
+}
+
+.dashboard-explainer-launcher .dx-status.error {
+    color: #ff8080;
+}
+
+.dashboard-explainer-launcher .dx-status.success {
+    color: #5fcf80;
+}
+
+.dashboard-explainer-launcher .dx-status.running {
+    color: #f0c040;
+}
+
+.dashboard-explainer-launcher .dx-prompt-details {
+    margin: 8px 0 16px 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.dashboard-explainer-launcher .dx-prompt-details summary {
+    cursor: pointer;
+    font-size: 13px;
+    color: #b0b0b0;
+    user-select: none;
+}
+
+.dashboard-explainer-launcher .dx-prompt-preview {
+    margin: 8px 0 0 0;
+    padding: 8px;
+    max-height: 220px;
+    overflow: auto;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 3px;
+    font-family: SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #d8d8d8;
+}
+
+.dashboard-explainer-launcher .dx-output {
+    min-height: 200px;
+    padding: 14px 16px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    font-family: SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #e6e6e6;
+}
+
+.dashboard-explainer-launcher .dx-footnote {
+    margin-top: 24px;
+    font-size: 12px;
+    color: #909090;
+}
+
+.dashboard-explainer-launcher .dx-footnote a {
+    color: #5b9dd9;
+}

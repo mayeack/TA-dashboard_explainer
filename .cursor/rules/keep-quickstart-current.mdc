@@ -1,0 +1,47 @@
+---
+description: Keep QUICKSTART.md in sync with user-facing features (dashboard snippets, saved searches, KV schema, custom viz, install steps).
+alwaysApply: true
+---
+
+# Keep QUICKSTART.md current
+
+`QUICKSTART.md` is the canonical place users copy/paste code from to wire this
+TA into their dashboards. It must stay in sync with every user-facing change.
+
+## When you MUST update QUICKSTART.md
+
+If a change touches any of the following, also update `QUICKSTART.md`:
+
+- `default/savedsearches.conf` — args, dispatch behavior, output schema
+- `default/collections.conf` / `default/transforms.conf` — KV fields users
+  read or filter on
+- `default/data/ui/views/*.xml` — public view names, URL params, or page flow
+- `appserver/static/visualizations/**` — custom Dashboard Studio viz type id,
+  options, or layout requirements
+- `appserver/static/explain.js` / `configuration.js` — public URL params,
+  capability requirements, or KV keys
+- `default/authorize.conf` — capabilities or roles needed to run a recipe
+- `metadata/default.meta` — `export` scope of any object referenced from a
+  recipe
+- `app.manifest` / `default/app.conf` — install prerequisites or version
+  bumps that change the install steps
+
+## What "updating" means
+
+1. If a recipe changes, edit the corresponding section. Do not add a second
+   version of the same recipe.
+2. If a feature is added, add a new `## Recipe N — ...` section with the
+   minimum copy-paste JSON/SPL/XML, plus a one-line description of what
+   backs it (saved search name, KV key namespace, capability gate).
+3. If a feature is removed, delete the recipe and any references in the
+   "File locations referenced above" table.
+4. Keep snippets minimal and self-contained — every block should be runnable
+   on its own without reading other docs.
+5. Cross-link to `README.md` for narrative/architecture; QUICKSTART.md is
+   for code only.
+
+## Self-check before finishing a task
+
+Ask yourself: "Could a user paste a snippet from QUICKSTART.md right now
+and have it work against the code I just changed?" If no, fix QUICKSTART.md
+in the same change.

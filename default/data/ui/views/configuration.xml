@@ -1,0 +1,101 @@
+<dashboard version="1.1" stylesheet="configuration.css" script="configuration.js" theme="dark">
+  <label>Configuration</label>
+  <description>Manage the system prompt used by the Dashboard Explainer button.</description>
+
+  <row>
+    <panel>
+      <html>
+        <div class="dashboard-explainer-config">
+          <h2>Dashboard Explainer</h2>
+          <p class="lead">
+            The Explain button on every Dashboard Studio dashboard sends the dashboard's
+            JSON definition and the latest panel data to the Splunk AI Toolkit's default
+            LLM, along with a system prompt configured here. The default prompt applies
+            to every dashboard unless an override is specified for the
+            <code>app/view</code> pair.
+          </p>
+          <ul class="setup-checklist">
+            <li>Verify a default LLM connection is configured in
+              <a href="/app/Splunk_ML_Toolkit/connection_management" target="_blank" rel="noopener noreferrer">AI Toolkit &gt; Connection Management</a>.
+            </li>
+            <li>Test the connection by running
+              <code>| makeresults | ai prompt="Say hello in 3 words"</code>
+              in the Search app.
+            </li>
+          </ul>
+        </div>
+      </html>
+    </panel>
+  </row>
+
+  <row>
+    <panel>
+      <title>Default system prompt</title>
+      <html>
+        <div class="dashboard-explainer-default-form">
+          <p>
+            Used for any dashboard that does not have a per-dashboard override.
+            <span id="dx-default-status" class="dx-status"></span>
+          </p>
+          <textarea id="dx-default-prompt" rows="10" spellcheck="false"
+                    placeholder="Loading default prompt..."></textarea>
+          <div class="dx-actions">
+            <button id="dx-default-save" type="button" class="btn btn-primary">Save default</button>
+            <button id="dx-default-reset" type="button" class="btn">Reset to built-in</button>
+          </div>
+        </div>
+      </html>
+    </panel>
+  </row>
+
+  <row>
+    <panel>
+      <title>Per-dashboard overrides</title>
+      <html>
+        <div class="dashboard-explainer-overrides">
+          <p>
+            Add an override to use a different system prompt for a specific dashboard.
+            Use the <code>app</code> name (folder name) and the <code>view</code> id
+            (URL slug) as they appear in the dashboard URL
+            <code>/app/&lt;app&gt;/&lt;view&gt;</code>.
+          </p>
+
+          <div class="dx-override-form">
+            <div class="dx-form-row">
+              <label for="dx-override-app">App</label>
+              <input id="dx-override-app" type="text" placeholder="e.g. search" />
+              <label for="dx-override-view">View id</label>
+              <input id="dx-override-view" type="text" placeholder="e.g. my_dashboard" />
+              <label for="dx-override-name">Friendly name</label>
+              <input id="dx-override-name" type="text" placeholder="optional" />
+            </div>
+            <textarea id="dx-override-prompt" rows="6" spellcheck="false"
+                      placeholder="System prompt for this dashboard..."></textarea>
+            <div class="dx-actions">
+              <button id="dx-override-save" type="button" class="btn btn-primary">Save override</button>
+              <button id="dx-override-clear" type="button" class="btn">Clear form</button>
+              <span id="dx-override-status" class="dx-status"></span>
+            </div>
+          </div>
+
+          <h3>Existing overrides</h3>
+          <table id="dx-override-table" class="dx-table">
+            <thead>
+              <tr>
+                <th>App</th>
+                <th>View</th>
+                <th>Name</th>
+                <th>Updated by</th>
+                <th>Updated at</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="dx-override-tbody">
+              <tr><td colspan="6"><em>Loading overrides...</em></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </html>
+    </panel>
+  </row>
+</dashboard>
